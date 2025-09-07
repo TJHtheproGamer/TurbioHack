@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results - DNA vs RNA Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Results on {{ env }}</h1>
+
+    <div class="summary-cards">
+        <div class="card"> DNA: {{ summary.DNA }}</div>
+        <div class="card"> RNA: {{ summary.RNA }}</div>
+        <div class="card"> Unique Types: {{ summary.Unique }}</div>
+        <div class="card"> Total Strands: {{ summary.Total }}</div>
+    </div>
+
+    <h2>📈 Population Dynamics</h2>
+    <div>
+        {{ plot_html|safe }}
+    </div>
+
+    <a href="/">Run Another Simulation</a>
+    <a href="/compare">Compare Environments</a>
+</div>
+</body>
+</html>
+

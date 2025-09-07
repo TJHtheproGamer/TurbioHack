@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compare Environments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Compare Environments</h1>
+    <form method="POST">
+        <label>Select environments:</label><br>
+        {% for env in envs %}
+        <input type="checkbox" name="environments" value="{{ env }}" checked> {{ env }}<br>
+        {% endfor %}
+        <br>
+
+        <label>Steps:</label>
+        <input type="number" name="steps" value="200"><br><br>
+
+        <label>Population:</label>
+        <input type="number" name="population" value="200"><br><br>
+
+        <label>Sequence Length:</label>
+        <input type="number" name="seq_len" value="50"><br><br>
+
+        <input type="submit" value="Run Comparison">
+    </form>
+
+    <a href="/">⬅ Back</a>
+</div>
+</body>
+</html>

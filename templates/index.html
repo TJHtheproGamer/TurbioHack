@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DNA vs RNA Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>DNA vs RNA Simulation</h1>
+    <form action="/simulate" method="post">
+        <label>Environment:</label>
+        <select name="environment">
+            {% for env in envs %}
+            <option value="{{ env }}">{{ env }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Steps:</label>
+        <input type="number" name="steps" value="200"><br><br>
+
+        <label>Population:</label>
+        <input type="number" name="population" value="200"><br><br>
+
+        <label>Sequence Length:</label>
+        <input type="number" name="seq_len" value="50"><br><br>
+
+        <input type="submit" value="Run Simulation">
+    </form>
+
+    <a href="/compare">Compare Environments</a>
+</div>
+</body>
+</html>
+
+
+

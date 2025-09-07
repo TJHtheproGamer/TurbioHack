@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comparison Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Comparison of Environments: {{ ", ".join(envs) }}</h1>
+
+    <div>
+        {{ plot_html|safe }}
+    </div>
+
+    <h2>📊 Final Stats</h2>
+    <table>
+        <tr>
+            <th>Environment</th>
+            <th>RNA</th>
+            <th>DNA</th>
+            <th>Unique Types</th>
+            <th>Total Strands</th>
+        </tr>
+        {% for env, s in summaries.items() %}
+        <tr>
+            <td>{{ env }}</td>
+            <td>{{ s.RNA }}</td>
+            <td>{{ s.DNA }}</td>
+            <td>{{ s.Unique }}</td>
+            <td>{{ s.Total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/compare">🔄 Run Another Comparison</a>
+    <a href="/">🏠 Home</a>
+</div>
+</body>
+</html>
